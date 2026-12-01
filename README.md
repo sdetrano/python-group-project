@@ -5,6 +5,7 @@
 #### i.e. if drug related -> send ambulance 
 #### if idk robbery -> send the force or smth
 
+
 # general crimes:
 #### disorderly conduct
 #### narcotics
