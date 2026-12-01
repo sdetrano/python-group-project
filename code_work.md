@@ -35,7 +35,6 @@ input("input 1-5 for type of crime: ")
 
 input("star count: ")
 
-__
 
 star1 = 1
 
