@@ -5,19 +5,19 @@
 
 # ok code for real:
 
-officer_count = 910
-star_count = [1, 5]
+### officer_count = 910
+### star_count = [1, 5]
 
-print(" ")
-print("Today is January 1st, 2026")
-print("There are 910 officers on duty.")
+### print(" ")
+### print("Today is January 1st, 2026")
+### print("There are 910 officers on duty.")
 
-disorderly_conduct = 1
-narcotics = 2
-family_domestic = 3
-assault = 4
-property_crimes = 5
+### disorderly_conduct = 1
+### narcotics = 2
+### family_domestic = 3
+### assault = 4
+### property_crimes = 5
 
-input("input 1-5 for type of crime: ")
-input("star count: ")
+### input("input 1-5 for type of crime: ")
+### input("star count: ")
 
