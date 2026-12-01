@@ -9,11 +9,13 @@ officer_count = 910
 
 star_count = [1, 5]
 
+""
 print(" ")
 
 print("Today is January 1st, 2026")
 
 print("There are 910 officers on duty.")
+""
 
 disorderly_conduct = 1
 
@@ -41,8 +43,12 @@ star5 = 5
 
 input("input district: ")
 
-### district1 = 1
-### district2 = 2
-### district3 = 3
-### district4 = 4
-### district5 = 5
+district1 = 1
+
+district2 = 2
+
+district3 = 3
+
+district4 = 4
+
+district5 = 5
