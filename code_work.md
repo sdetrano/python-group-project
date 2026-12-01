@@ -9,6 +9,10 @@ officer_count = 910
 
 star_count = [1, 5]
 
+district = [1, 5]
+
+time_start = "8:00 A.M."
+
 __
 
 print(" ")
