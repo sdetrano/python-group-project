@@ -21,3 +21,16 @@
 ### input("input 1-5 for type of crime: ")
 ### input("star count: ")
 
+### star1 = 1
+### star2 = 2
+### star3 = 3
+### star4 = 4
+### star5 = 5
+
+### input("input district: ")
+
+### district1 = 1
+### district2 = 2
+### district3 = 3
+### district4 = 4
+### district5 = 5
