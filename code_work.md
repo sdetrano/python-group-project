@@ -6,5 +6,4 @@
 # ok code for real:
 
 Print("Today is January 1st, 2026")
-if gta_stars >= 4,
-blow up
+Print("There are 910 officers on duty.")
