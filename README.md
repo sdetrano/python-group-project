@@ -22,8 +22,8 @@ print(file_contents)
 
 
 
-# 1 Star - Larceny
-# 2 Star - Robbery
-# 3 Star - Common Assault
-# 4 Star - Agg. Assault
-# 5 Star - Homicide
+### 1 Star - Larceny
+### 2 Star - Robbery
+### 3 Star - Common Assault
+### 4 Star - Agg. Assault
+### 5 Star - Homicide
