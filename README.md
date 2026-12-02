@@ -12,3 +12,18 @@ __
 #### family / domestic
 #### assault
 #### property crimes
+
+
+file_name = "baltimore_crime_2025.csv"
+with open(file_name) as file_pointer:
+    file_contents = file_pointer.read()
+
+print(file_contents)
+
+
+
+# 1 Star - Larceny
+# 2 Star - Robbery
+# 3 Star - Common Assault
+# 4 Star - Agg. Assault
+# 5 Star - Homicide
