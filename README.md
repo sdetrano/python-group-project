@@ -2,7 +2,7 @@
 
 #### automate police dispatch protocals
 #### type of "violent" crime -> whats needed for said crime aka how many officers to send
-#### i.e. if drug related -> send ambulance 
+#### Figure out times units will be unavailable, and estimates for officers per day depending on historical data
 #### if idk robbery -> send the force or smth
 
 __ 
