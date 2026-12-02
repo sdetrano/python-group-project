@@ -1,5 +1,7 @@
 # python-group-project
 
+### Defined Problem - Allocating Resources to different sector relying on the historical data to prepare for a simulated july 4th. 
+
 #### automate police dispatch protocals
 #### type of "violent" crime -> whats needed for said crime aka how many officers to send
 #### Figure out times units will be unavailable, and estimates for officers per day depending on historical data
