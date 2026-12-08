@@ -1,0 +1,191 @@
+import csv
+
+file_name = "baltimore_crime_2025.csv"
+with open(file_name) as file_pointer:
+    file_content = file_pointer.read()
+
+crime_ratings = {
+    "LARCENY": 1,
+    "VANDALISM": 1,
+    "FRAUD": 1,
+    "SHOPLIFTING": 1,
+    "STOLEN PROPERTY": 1,
+    "LARCENY FROM AUTO": 1,
+    "LARCENY OF MOTOR VEHICLE PARTS OR ACCESSORIES": 1,
+
+    "AUTO THEFT": 2,
+    "BURGLARY": 2,
+    "INTIMIDATION": 2,
+    "DRUG/NARCOTIC VIOLATIONS": 2,
+    "ANIMAL CRUELTY": 2,
+    "PORNOGRAPHY": 2,
+    "PROSTITUTION": 2,
+
+    "COMMON ASSAULT": 3,
+    "ROBBERY": 3,
+    "ROBBERY - COMMERCIAL": 3,
+    "EXTORTION": 3,
+
+    "AGG. ASSAULT": 4,
+    "ARSON": 4,
+    "ROBBERY - CARJACKING": 4,
+    "SEX OFFENSES": 4,
+    "WEAPON VIOLATIONS": 4,
+
+    "HOMICIDE": 5,
+    "RAPE": 5,
+    "KIDNAPPING": 5,
+    "HUMAN TRAFFICKING": 5
+}
+
+district_dictionary = {
+    "CENTRAL": {"crimes": 0, "score": 0, "officers": 0},
+    "EASTERN": {"crimes": 0, "score": 0, "officers": 0},
+    "NORTHEAST": {"crimes": 0, "score": 0, "officers": 0},
+    "NORTHERN": {"crimes": 0, "score": 0, "officers": 0},
+    "NORTHWEST": {"crimes": 0, "score": 0, "officers": 0},
+    "SOUTHEAST": {"crimes": 0, "score": 0, "officers": 0},
+    "SOUTHERN": {"crimes": 0, "score": 0, "officers": 0},
+    "SOUTHWEST": {"crimes": 0, "score": 0, "officers": 0},
+    "WESTERN": {"crimes": 0, "score": 0, "officers": 0}
+}
+
+officer_response = {
+    1: 1,
+    2: 2,
+    3: 3,
+    4: 5,
+    5: 8
+}
+
+total_officers = 910
+
+
+print(" ")
+target_month = input("Enter month (Ex, 04, 08): ")
+target_day = input("Enter day (Ex, 07, 12): ")
+target_date = "2025-" + target_month + "-" + target_day
+
+target_district = input("Enter district (Ex, NORTHEAST) : ").upper()
+
+selected_crimes = []
+
+with open(file_name, newline="", encoding="utf-8-sig") as file_pointer:
+    crime_reader = csv.DictReader(file_pointer)
+
+    for crime in crime_reader:
+        crime_date = crime["CrimeDateTime"][:10]
+        crime_type = crime["Description"].strip()
+        crime_district = crime["New_District"].strip().upper()
+
+        if crime_date == target_date:
+            if crime_type in crime_ratings:
+
+                star_rating = crime_ratings[crime_type]
+                district_dictionary[crime_district]["crimes"] += 1
+                district_dictionary[crime_district]["score"] += star_rating
+                if crime_district == target_district.upper():
+                    selected_crimes.append(crime)
+total_score = 0
+
+for district in district_dictionary:
+    total_score += district_dictionary[district]["score"]
+
+if total_score > 0:
+    for district in district_dictionary:
+        district_score = district_dictionary[district]["score"]
+        officer_count = round((district_score / total_score) * total_officers)
+        district_dictionary[district]["officers"] = officer_count
+
+
+# crime_dictionary = {}
+# crimes = file_content.split("\n")
+#
+# crime_count = 0
+# for crime_index, crime_value in enumerate(crimes):
+#
+#     date_start = crime_value.find(",")
+#     date_end = crime_value.find(",", date_start + 1)
+#     crime_date = crime_value[date_start + 1:date_end].strip()
+#
+#     type_start = crime_value.find(",", date_end + 1)
+#     type_end = crime_value.find(",", type_start + 1)
+#     crime_type = crime_value[type_start + 1 : type_end].strip()
+#
+#     comma_5 = crime_value.find(",", type_end + 1)
+#     comma_6 = crime_value.find(",", comma_5 + 1)
+#     comma_7 = crime_value.find(",", comma_6 + 1)
+#     comma_8 = crime_value.find(",", comma_7 + 1)
+#     comma_9 = crime_value.find(",", comma_8 + 1)
+#     comma_10 = crime_value.find(",", comma_9 + 1)
+#     comma_11 = crime_value.find(",", comma_10 + 1)
+#     comma_12 = crime_value.find(",", comma_11 + 1)
+#     comma_13 = crime_value.find(",", comma_12 + 1)
+#     location_start = crime_value.find(",", comma_13 + 1)
+#     location_end = crime_value.find(",", location_start + 1)
+#     crime_location = crime_value[location_start + 1: location_end].strip()
+#
+#     if crime_date[:10] == target_date and crime_location == target_district:
+#
+#         print(crime_date, "|", crime_type, "|", crime_location)
+#         crime_count = crime_count + 1
+# print("There are",crime_count,"crimes happening in the",target_district,"district on",target_date,".")
+#
+#
+
+
+#    CRIME TYPES
+# 1 Star - Larceny
+# 2 Star - Robbery
+# 3 Star - Common Assault
+# 4 Star - Agg. Assault
+# 5 Star - Homicide
+
+#    DISTRICTS
+# 1 - Central
+# 2 - Eastern
+# 3 - Northeast
+# 4 - Northern
+# 5 - Northwest
+# 6 - Southeast
+# 7 - Southern
+# 8 - Southwest
+# 9 - Western
+
+print("\n Baltimore Police Resource Allocation")
+print("\n Total Available Officers: ", total_officers)
+print("\n District Officer Allocation")
+
+print(
+    target_district,
+    "| Crimes:", district_dictionary[target_district]["crimes"],
+    "| Score:", district_dictionary[target_district]["score"],
+    "| Officers:", district_dictionary[target_district]["officers"]
+    )
+
+print("\n Crimes in", target_district, "on", target_date)
+
+remaining_officers = district_dictionary[target_district]["officers"]
+total_dispatched = 0
+
+for crime in selected_crimes:
+    crime_type = crime["Description"].strip()
+    star_rating = crime_ratings[crime_type]
+
+    officers_needed = officer_response[star_rating]
+
+    if officers_needed > remaining_officers:
+        officers_needed = remaining_officers
+
+    remaining_officers = remaining_officers - officers_needed
+    total_dispatched = total_dispatched + officers_needed
+
+    print("\n", crime["CrimeDateTime"])
+    print("Crime:", crime_type)
+    print("Location:", crime["Location"])
+    print("Star Rating:", star_rating)
+    print("Officers Dispatched:", officers_needed)
+
+print("\nTotal Crimes:", len(selected_crimes))
+print("Total Officers Dispatched:", total_dispatched)
+print("Remaining District Officers:", remaining_officers)
